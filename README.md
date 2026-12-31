@@ -2,6 +2,8 @@
 
 按一个快捷键，把配置好的 txt 文件**按分页**追加到当前活动的运行/调试控制台。
 
+致谢idea插件W-reader作者，参考该插件并沿用书源json进行在线小说的解析
+
 - 第 1 次输出第 1–10 行，第 2 次 11–20 行，依次滚动，读到末尾后回到开头循环
 - 跨项目通用，不绑定具体工程
 - 只在你手动按快捷键时输出，不会自动跑
@@ -144,3 +146,6 @@ dependencies {
 - 也可用菜单 `Tools → Resume Last Chapter` 显式恢复。
 - 正文不写入配置（可能很长），恢复时按章节 URL 重新请求一次；链接失效或需要登录时提示重新搜书选章。
 - 上次已读到章末时，恢复后提示再按一次翻页键加载下一章，不重复打印已读内容。
+<img width="1923" height="761" alt="image" src="https://github.com/user-attachments/assets/9d051acd-af6c-4df2-96df-42c22141a366" />
+<img width="768" height="926" alt="image" src="https://github.com/user-attachments/assets/3345886e-8603-4680-9057-3c7e61b1dee1" />
+
