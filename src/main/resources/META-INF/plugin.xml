@@ -1,0 +1,68 @@
+<idea-plugin>
+    <id>com.example.logtxtpager</id>
+    <name>Log Txt Pager</name>
+    <version>0.3.4</version>
+    <vendor>example</vendor>
+    <description>
+        <![CDATA[
+        按一个快捷键，把配置好的 txt 文件按分页（默认每页 10 行）追加到当前活动的运行/调试控制台。
+        第 1 次输出 0-10 行，第 2 次 10-20 行，依次滚动，读到末尾后回到开头循环。
+        ]]>
+    </description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- 配置持久化服务：txt 路径、每页行数、游标、格式模板 -->
+        <applicationService serviceImplementation="com.example.logtxtpager.PagerSettings"/>
+
+        <!-- URL 抓取内容缓存与分页 -->
+        <applicationService serviceImplementation="com.example.logtxtpager.UrlPageBuffer"/>
+
+        <!-- 通知分组 -->
+        <notificationGroup id="Log Txt Pager" displayType="BALLOON"/>
+
+        <!-- Settings → Tools 图形配置页 -->
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.example.logtxtpager.PagerSettingsConfigurable"
+            id="com.example.logtxtpager.settings"
+            displayName="Log Txt Pager"/>
+    </extensions>
+
+    <actions>
+        <action
+            id="com.example.logtxtpager.PrintNextPageAction"
+            class="com.example.logtxtpager.PrintNextPageAction"
+            text="Print Next Txt Page"
+            description="把配置好的 txt 文件下一段追加到当前控制台">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift alt t"/>
+        </action>
+
+        <action
+            id="com.example.logtxtpager.FetchChapterAction"
+            class="com.example.logtxtpager.FetchChapterAction"
+            text="Fetch Chapter To Console"
+            description="按书源规则抓取当前章节 URL 正文并打印第一页">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift alt f"/>
+        </action>
+
+        <action
+            id="com.example.logtxtpager.SearchBookAction"
+            class="com.example.logtxtpager.SearchBookAction"
+            text="Search Book By Source"
+            description="按书源 JSON 搜索书籍、选择章节并打印">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+
+        <action
+            id="com.example.logtxtpager.ResumeReadingAction"
+            class="com.example.logtxtpager.ResumeReadingAction"
+            text="Resume Last Chapter"
+            description="恢复上次阅读的章节与页码并打印">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
